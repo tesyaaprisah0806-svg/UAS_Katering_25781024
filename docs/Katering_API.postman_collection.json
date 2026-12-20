@@ -1,0 +1,127 @@
+{
+  "info": {
+    "name": "UAP PMI 1326 - Dapur Katering (25781024)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Koleksi pengujian 11 endpoint API Dapur Katering + penolakan DELETE 405. Tanpa API key."
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8001" }
+  ],
+  "item": [
+    {
+      "name": "01 - Login Petugas (POST /api/auth/login)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"username\":\"nyak\",\"password\":\"KatNyak#2026\"}" },
+        "url": { "raw": "{{base_url}}/api/auth/login", "host": ["{{base_url}}"], "path": ["api", "auth", "login"] }
+      }
+    },
+    {
+      "name": "02 - Cek Sesi Aktif (GET /api/auth/me)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/api/auth/me", "host": ["{{base_url}}"], "path": ["api", "auth", "me"] }
+      }
+    },
+    {
+      "name": "03 - Daftar Menu Aktif (GET /api/menu?aktif=1)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/menu?aktif=1",
+          "host": ["{{base_url}}"],
+          "path": ["api", "menu"],
+          "query": [{ "key": "aktif", "value": "1" }]
+        }
+      }
+    },
+    {
+      "name": "04 - Tambah Menu Baru (POST /api/menu)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nama_menu\":\"Nasi Kotak Ayam Kremes\",\"kategori\":\"nasi_kotak\",\"harga_per_porsi\":30000,\"alergen\":\"telur\"}"
+        },
+        "url": { "raw": "{{base_url}}/api/menu", "host": ["{{base_url}}"], "path": ["api", "menu"] }
+      }
+    },
+    {
+      "name": "05 - Nonaktifkan Menu (PATCH /api/menu/7/aktif)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"aktif\":false}" },
+        "url": { "raw": "{{base_url}}/api/menu/7/aktif", "host": ["{{base_url}}"], "path": ["api", "menu", "7", "aktif"] }
+      }
+    },
+    {
+      "name": "06 - Tolak Hapus Menu 405 (DELETE /api/menu/7)",
+      "request": {
+        "method": "DELETE",
+        "url": { "raw": "{{base_url}}/api/menu/7", "host": ["{{base_url}}"], "path": ["api", "menu", "7"] }
+      }
+    },
+    {
+      "name": "07 - Daftar Kerja Dapur (GET /api/dapur)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/api/dapur", "host": ["{{base_url}}"], "path": ["api", "dapur"] }
+      }
+    },
+    {
+      "name": "08 - AI Rekomendasi Menu Bebas Alergi (POST /api/ai/rekomendasi-menu)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"cerita_acara\":\"Acara arisan ibu-ibu 20 orang, ada yang alergi udang, enaknya menu apa?\",\"alergen_dihindari\":\"udang\"}"
+        },
+        "url": { "raw": "{{base_url}}/api/ai/rekomendasi-menu", "host": ["{{base_url}}"], "path": ["api", "ai", "rekomendasi-menu"] }
+      }
+    },
+    {
+      "name": "09 - Catat Pesanan Baru (POST /api/pesanan)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"menu_id\":1,\"nama_pemesan\":\"Ibu Sari\",\"no_hp\":\"081270005566\",\"tanggal_acara\":\"2026-12-24\",\"jumlah_porsi\":20,\"alamat_antar\":\"Jl. ZA Pagar Alam No. 45, Bandar Lampung\",\"catatan_acara\":\"Arisan bebas udang\"}"
+        },
+        "url": { "raw": "{{base_url}}/api/pesanan", "host": ["{{base_url}}"], "path": ["api", "pesanan"] }
+      }
+    },
+    {
+      "name": "10 - Ubah Status Pesanan (PATCH /api/pesanan/4/status)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"status\":\"dimasak\"}" },
+        "url": { "raw": "{{base_url}}/api/pesanan/4/status", "host": ["{{base_url}}"], "path": ["api", "pesanan", "4", "status"] }
+      }
+    },
+    {
+      "name": "11 - Cari Riwayat Pemesan via No HP (GET /api/riwayat?q=081270001111)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/riwayat?q=081270001111",
+          "host": ["{{base_url}}"],
+          "path": ["api", "riwayat"],
+          "query": [{ "key": "q", "value": "081270001111" }]
+        }
+      }
+    },
+    {
+      "name": "12 - Logout Petugas (POST /api/auth/logout)",
+      "request": {
+        "method": "POST",
+        "url": { "raw": "{{base_url}}/api/auth/logout", "host": ["{{base_url}}"], "path": ["api", "auth", "logout"] }
+      }
+    }
+  ]
+}
